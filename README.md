@@ -18,6 +18,11 @@ This project demonstrates various object detection techniques, including YOLO-ba
 
 4. **Contour-based Insect Detection**:
    - Identifies and highlights insects using contours in binary masks.
+  
+- Extract contours to detect insects in the video frames.
+- Track the movements of individual insects using their centroids.
+- Generate radial plots of insect positions relative to the video frame's center.
+- Filter noise using size thresholds for detected contours.
 
 ## Dependencies
 
@@ -25,4 +30,4 @@ This project demonstrates various object detection techniques, including YOLO-ba
 - OpenCV
 - NumPy
 - Google Colab (`cv2_imshow` is used for image display in Colab)
-
+- Matplotlib
