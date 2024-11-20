@@ -1,0 +1,99 @@
+# Documentation for Insect Tracking and Visualization Scripts
+
+This documentation provides an overview of two Python scripts for processing video data, tracking insect movements, and visualizing their positions.
+
+---
+
+## Script 1: **`phase1_inssect.py`**
+
+### Purpose:
+This script processes a video file to detect insect movements by analyzing each frame using contour detection. It identifies insects, calculates their positions, and stores their coordinates for visualization.
+
+### Workflow:
+1. **Load the Video:**
+   - The video file path is specified as `video_path`.
+   - The video is read frame by frame using OpenCV (`cv2`).
+
+2. **Contour Detection:**
+   - Each frame is converted to grayscale for easier processing.
+   - Thresholding is applied to segment objects from the background.
+   - Contours are extracted to detect objects (insects) in each frame.
+
+3. **Filtering Contours:**
+   - Contours are filtered by size to exclude noise or irrelevant objects.
+   - The centroids of valid contours are calculated and recorded.
+
+4. **Data Storage:**
+   - Detected centroids (insect positions) are stored in a list for later use.
+
+5. **Output:**
+   - The script outputs the processed insect positions to be used by the second script.
+
+### Key Functions:
+- **`process_video(video_path)`**  
+   Reads the video, detects insect positions frame by frame, and returns a list of centroids.
+
+---
+
+## Script 2: **`phase2.py`**
+
+### Purpose:
+This script visualizes insect positions from the processed video data as a radial plot. It maps each insect’s position relative to the center of the video frame.
+
+### Workflow:
+1. **Load Insect Positions:**
+   - Receives the list of centroids (x, y coordinates) from the first script.
+
+2. **Calculate Relative Positions:**
+   - Calculates the distance and angle of each insect relative to the video frame's center.
+
+3. **Generate Radial Plot:**
+   - Plots the insect positions on a radial plot using Matplotlib.
+   - The radial plot shows the distribution of insect movements in polar coordinates.
+
+4. **Display the Visualization:**
+   - The plot is displayed for analysis.
+
+### Key Functions:
+- **`plot_radial(positions, frame_shape)`**  
+   Takes the insect positions and video frame shape to create and display the radial plot.
+
+---
+
+## Combined Usage:
+1. **Step 1:** Provide the video file to the `process_video.py` script.
+   - Update the video path in `process_video.py`.
+   - Run the script to extract insect positions.
+
+2. **Step 2:** Pass the output (insect positions) from the first script to `radial_plot_visualization.py`.
+   - Modify `radial_plot_visualization.py` to load the centroids list.
+   - Run the script to generate the radial plot.
+
+---
+
+## Example:
+```python
+# process_video.py
+video_path = "/path/to/video.mp4"
+insect_positions = process_video(video_path)
+
+# radial_plot_visualization.py
+frame_shape = (720, 1280)  # Example frame shape
+plot_radial(insect_positions, frame_shape)
+```
+
+---
+
+## Dependencies:
+- OpenCV (`cv2`) for video processing.
+- NumPy for numerical calculations.
+- Matplotlib for generating radial plots.
+
+Install dependencies using:
+```bash
+pip install opencv-python numpy matplotlib
+```
+
+---
+
+This documentation provides an end-to-end understanding of how the two scripts work together for tracking and visualizing insect movements.
